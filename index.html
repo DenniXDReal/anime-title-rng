@@ -6,6 +6,7 @@
     <title>Anime Title RNG</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
+  <style>html, body { height: 100%; overflow: hidden; background: #231F20 } #unity-container { background: #fff }</style>
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
@@ -94,8 +95,17 @@
       } else {
         // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
 
-        canvas.style.width = "960px";
-        canvas.style.height = "600px";
+        // The game's buttons have a fixed pixel size, so draw it at full size and scale the picture to fit.
+        config.matchWebGLToCanvasSize = false;
+        canvas.width = 1400;
+        canvas.height = 760;
+        var fit = function () {
+          var k = Math.min(window.innerWidth / 1400, (window.innerHeight - 42) / 760);
+          canvas.style.width = Math.floor(1400 * k) + "px";
+          canvas.style.height = Math.floor(760 * k) + "px";
+        };
+        fit();
+        window.addEventListener("resize", fit);
       }
 
       loadingBar.style.display = "block";
